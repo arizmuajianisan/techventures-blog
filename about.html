@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - TechVentures</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-section {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-section p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    TechVentures
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="tutorials.html">Tutorials</a></li>
+                    <li><a href="personal.html">Personal</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-content">
+            <div class="about-header">
+                <h1>About TechVentures</h1>
+                <p style="font-size: 1.25rem; color: var(--text-secondary);">Exploring technology, one post at a time</p>
+            </div>
+
+            <div class="about-section">
+                <h2>👋 Welcome</h2>
+                <p>
+                    TechVentures is my personal tech blog where I share my journey through the world of technology.
+                    As a software engineer based in Jakarta, Indonesia, I've been building, breaking, and learning from
+                    technology for years, and I created this space to document those experiences.
+                </p>
+                <p>
+                    Here you'll find in-depth hardware and software reviews, detailed tutorials to help you level up
+                    your skills, and personal stories about my experiences as a developer. My goal is to share knowledge
+                    that I wish I had when I was starting out.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h2>👤 About Me</h2>
+                <p>
+                    Hi, I'm Ariz! I'm a software engineer with a passion for learning new technologies and building
+                    things that solve real problems. I've worked with various technologies ranging from web development
+                    to automation and even dabbled in algorithmic trading.
+                </p>
+                <p>
+                    When I'm not coding, you'll find me exploring the latest tech gadgets, experimenting with new
+                    frameworks, or diving deep into a new programming language. I believe that the best way to learn
+                    is by doing, and I love sharing what I learn along the way.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h2>🛠️ What You'll Find Here</h2>
+                <p><strong>🔧 Hardware Reviews</strong> - Honest, unbiased reviews of the tech products I use daily</p>
+                <p><strong>💻 Software Reviews</strong> - In-depth analysis of tools, apps, and platforms</p>
+                <p><strong>📚 Tutorials</strong> - Step-by-step guides for developers and tech enthusiasts</p>
+                <p><strong>✨ Personal Stories</strong> - My experiences, lessons learned, and career insights</p>
+            </div>
+
+            <div class="about-section">
+                <h2>💻 Tech Stack</h2>
+                <p>Technologies I work with:</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">Docker</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Git</span>
+                    <span class="tech-badge">Linux</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years in Tech</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Posts Written</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Readers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Learning</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechVentures</h3>
+                    <p>Exploring technology, one post at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="reviews.html">Hardware Reviews</a></li>
+                        <li><a href="reviews.html#software">Software Reviews</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="personal.html">Personal Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">RSS</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechVentures. Built with ❤️ by Ariz</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVentures - Tech Blog</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    TechVentures
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="tutorials.html">Tutorials</a></li>
+                    <li><a href="personal.html">Personal</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome to TechVentures</h1>
+                <p class="hero-subtitle">Exploring Technology, One Post at a Time</p>
+                <div class="hero-tags">
+                    <span class="tag">🔧 Hardware Reviews</span>
+                    <span class="tag">💻 Software Reviews</span>
+                    <span class="tag">📚 Tutorials</span>
+                    <span class="tag">✨ Personal Experiences</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Posts -->
+        <section class="latest-posts">
+            <div class="container">
+                <h2>Latest Posts</h2>
+                <div class="posts-grid">
+                    <!-- Featured Post -->
+                    <article class="featured-post">
+                        <span class="category personal">Personal</span>
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop" alt="Building My First Trading Bot">
+                        <h3>Building My First Automated Trading Bot</h3>
+                        <p class="excerpt">A journey from zero to a functioning trading system, featuring Python, market data APIs, and lessons learned along the way...</p>
+                        <div class="post-meta">
+                            <span class="date">March 16, 2026</span>
+                            <span class="read-time">8 min read</span>
+                        </div>
+                        <a href="posts/building-trading-bot.html" class="read-more">Read More →</a>
+                    </article>
+
+                    <!-- Review Post -->
+                    <article class="post-card">
+                        <span class="category hardware-review">Hardware Review</span>
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&h=200&fit=crop" alt="MacBook Pro M3">
+                        <h3>MacBook Pro M3 Max: 6 Months Later</h3>
+                        <p class="excerpt">My honest review after half a year of daily development work...</p>
+                        <div class="post-meta">
+                            <span class="date">March 10, 2026</span>
+                            <span class="read-time">5 min read</span>
+                        </div>
+                        <a href="posts/macbook-m3-review.html" class="read-more">Read More →</a>
+                    </article>
+
+                    <!-- Tutorial Post -->
+                    <article class="post-card">
+                        <span class="category tutorial">Tutorial</span>
+                        <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=400&h=200&fit=crop" alt="Astro Framework">
+                        <h3>Getting Started with Astro: A Complete Guide</h3>
+                        <p class="excerpt">Learn how to build lightning-fast static sites with Astro...</p>
+                        <div class="post-meta">
+                            <span class="date">March 5, 2026</span>
+                            <span class="read-time">12 min read</span>
+                        </div>
+                        <a href="posts/astro-guide.html" class="read-more">Read More →</a>
+                    </article>
+
+                    <!-- Software Review Post -->
+                    <article class="post-card">
+                        <span class="category software-review">Software Review</span>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=200&fit=crop" alt="VS Code Extensions">
+                        <h3>Top 10 VS Code Extensions Every Developer Needs</h3>
+                        <p class="excerpt">Boost your productivity with these essential VS Code extensions...</p>
+                        <div class="post-meta">
+                            <span class="date">February 28, 2026</span>
+                            <span class="read-time">7 min read</span>
+                        </div>
+                        <a href="posts/vscode-extensions.html" class="read-more">Read More →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="container">
+                <h2>Browse by Category</h2>
+                <div class="categories-grid">
+                    <a href="reviews.html" class="category-card">
+                        <div class="category-icon">🔧</div>
+                        <h3>Hardware Reviews</h3>
+                        <p>In-depth reviews of laptops, smartphones, and tech gadgets</p>
+                    </a>
+                    <a href="reviews.html#software" class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3>Software Reviews</h3>
+                        <p>Tools, apps, and platforms that help you work better</p>
+                    </a>
+                    <a href="tutorials.html" class="category-card">
+                        <div class="category-icon">📚</div>
+                        <h3>Tutorials</h3>
+                        <p>Step-by-step guides for coding and tech skills</p>
+                    </a>
+                    <a href="personal.html" class="category-card">
+                        <div class="category-icon">✨</div>
+                        <h3>Personal Stories</h3>
+                        <p>My experiences and lessons learned in tech</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="container">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to get the latest posts delivered to your inbox</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechVentures</h3>
+                    <p>Exploring technology, one post at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="reviews.html">Hardware Reviews</a></li>
+                        <li><a href="reviews.html#software">Software Reviews</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="personal.html">Personal Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">RSS</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechVentures. Built with ❤️ by Ariz</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
