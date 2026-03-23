@@ -1,421 +1,262 @@
-# 🚀 TechVentures Blog
+# TechVentures Blog 🚀
 
-A clean, fast, and minimalist personal tech blog built with Python HTTP Server and vanilla JavaScript. No complex frameworks needed - just pure, efficient web development.
-
-![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-
----
+> A modern blog built with [Astro](https://astro.build) - Write content in Markdown, deploy anywhere!
 
 ## ✨ Features
 
-- 🚀 **Fast & Lightweight** - Pure Python HTTP server
-- 🎨 **Clean Design** - Modern, minimalist CSS styling
-- 📝 **Dynamic Posts** - Easily add blog posts in HTML format
-- 📱 **Responsive** - Mobile-friendly design
-- 🔧 **Easy to Deploy** - Works on any machine with Python
-- 📦 **No Dependencies** - No npm, no node_modules, just Python!
-
----
-
-## 📂 Project Structure
-
-```
-tech-blog/
-├── server.py              # Python HTTP server
-├── launch.sh              # Server startup script
-├── index.html             # Homepage
-├── styles.css             # Styling
-├── script.js              # Interactive JavaScript
-├── about.html             # About page
-├── reviews.html           # Reviews page
-├── tutorials.html         # Tutorials page
-├── personal.html          # Personal blog page
-└── posts/                 # Blog posts directory
-    ├── astro-guide.html
-    └── building-trading-bot.html
-```
-
----
+- 📝 **Write in Markdown** - No HTML required for blog posts
+- 🌙 **Dark Mode** - Automatic theme toggle
+- ⚡ **Fast Performance** - Static site generation with Astro
+- 📱 **Responsive Design** - Works on all devices
+- 🎨 **Beautiful UI** - Clean, modern design with Tailwind CSS
+- 🗂️ **Content Collections** - Organized by category (Tutorials, Personal, Reviews)
+- 🔍 **SEO Optimized** - Built-in sitemap and meta tags
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.x installed
 
-### Option 1: Start Server (Port 8080)
+- Node.js 18 or higher
+- npm or yarn or pnpm
+
+### Installation
+
 ```bash
-python3 server.py
+# Clone the repository
+git clone https://github.com/arizmuajianisan/techventures-blog.git
+cd techventures-blog
+
+# Install dependencies
+npm install
+# or
+yarn install
+# or
+pnpm install
 ```
 
-### Option 2: Start Server (Port 8000)
+### Development
+
 ```bash
-python3 server.py --port 8000
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
 ```
 
-### Option 3: Using Launch Script
+Visit `http://localhost:4321` to see your blog!
+
+### Build for Production
+
 ```bash
-chmod +x launch.sh
-./launch.sh
+npm run build
+# or
+yarn build
+# or
+pnpm build
 ```
 
-### Access Your Blog
-Open your browser and go to:
-- `http://localhost:8080` (default)
-- `http://localhost:8000` (if using port 8000)
+The built site will be in the `dist/` directory.
 
+### Preview Production Build
+
+```bash
+npm run preview
+# or
+yarn preview
+# or
+pnpm preview
+```
+
+## 📁 Project Structure
+
+```
+techventures-blog/
+├── public/                 # Static assets (images, favicon, etc.)
+├── src/
+│   ├── components/         # Astro components
+│   ├── content/           # Blog posts in Markdown!
+│   │   ├── blog/          # Blog post files
+│   │   └── config.ts      # Content collection config
+│   ├── layouts/           # Layout components
+│   │   └── Layout.astro   # Main layout
+│   └── pages/             # Page components
+│       ├── index.astro    # Homepage
+│       ├── about.astro    # About page
+│       ├── tutorials.astro # Tutorials listing
+│       ├── personal.astro # Personal posts listing
+│       ├── reviews.astro   # Reviews listing
+│       └── posts/
+│           └── [slug].astro  # Dynamic post pages
+├── astro.config.mjs       # Astro configuration
+├── tailwind.config.mjs    # Tailwind configuration
+├── package.json           # Dependencies
+└── README.md             # This file
+```
+
+## ✍️ Creating New Posts
+
+### Method 1: Create Markdown File
+
+Create a new file in `src/content/blog/`:
+
+```bash
+# Example: src/content/blog/my-new-post.md
+```
+
+```markdown
+---
+title: "My Awesome Post"
+description: "A brief description of what this post is about"
+date: 2026-03-18
+category: tutorial
+tags: ["tag1", "tag2"]
+image: "from-blue-400 to-purple-500"
 ---
 
-## 📝 How to Write a New Blog Post
+# My Awesome Post
 
-### Step 1: Create Post HTML File
+Write your content here in Markdown!
 
-Create a new HTML file in the `posts/` directory:
+## Subheading
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Post Title - TechVentures</title>
-    <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <a href="../index.html" class="logo">← Back to Home</a>
-        </header>
-        
-        <article class="post">
-            <h1>Your Post Title</h1>
-            <div class="meta">
-                <span class="date">January 1, 2024</span>
-                <span class="category">Tutorial</span>
-            </div>
-            
-            <div class="content">
-                <!-- Your blog content here -->
-                <p>Start writing your amazing content...</p>
-                
-                <h2>Subheading Example</h2>
-                <p>Add more content...</p>
-                
-                <pre><code>// Code example
-function hello() {
-    console.log("Hello, World!");
-}
-</code></pre>
-            </div>
-        </article>
-    </div>
-    
-    <script src="../script.js"></script>
-</body>
-</html>
+More content...
+
+```python
+def example():
+    return "Code blocks work!"
 ```
 
-### Step 2: Add Post Link to Homepage
+![Image alt text](/path/to/image.jpg)
 
-Open `index.html` and add your post to the **relevant section**:
-
-#### For Tutorials:
-```html
-<div class="card">
-    <h3>Your Post Title</h3>
-    <p>Brief description of your post...</p>
-    <a href="posts/your-post.html" class="btn">Read More →</a>
-</div>
 ```
 
-#### For Personal Blog:
-```html
-<div class="card">
-    <h3>Your Post Title</h3>
-    <p>Brief description of your post...</p>
-    <a href="posts/your-post.html" class="btn">Read More →</a>
-</div>
-```
+### Frontmatter Reference
 
-#### For Reviews:
-```html
-<div class="card">
-    <h3>Your Post Title</h3>
-    <p>Brief description of your post...</p>
-    <a href="posts/your-post.html" class="btn">Read More →</a>
-</div>
-```
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `title` | string | ✅ Yes | Post title |
+| `description` | string | ✅ Yes | Short description for SEO/cards |
+| `date` | date | ✅ Yes | Publication date |
+| `category` | enum | ✅ Yes | `tutorial`, `personal`, or `review` |
+| `tags` | array[] | No | Array of tag strings |
+| `image` | string | No | Tailwind gradient for card image |
 
-### Step 3: That's It!
+### Category Colors
 
-Restart the server (if running) and your new post will be live!
-
-```bash
-# Stop server (Ctrl+C)
-# Start server again
-python3 server.py
-```
-
----
-
-## 📝 Post Templates
-
-### Tutorial Post Template
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tutorial Title - TechVentures</title>
-    <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <a href="../index.html" class="logo">← Back to Home</a>
-        </header>
-        
-        <article class="post">
-            <h1>Tutorial Title</h1>
-            <div class="meta">
-                <span class="date">January 1, 2024</span>
-                <span class="category">Tutorial</span>
-                <span class="time">15 min read</span>
-            </div>
-            
-            <div class="content">
-                <h2>Introduction</h2>
-                <p>What this tutorial covers...</p>
-                
-                <h2>Prerequisites</h2>
-                <ul>
-                    <li>Requirement 1</li>
-                    <li>Requirement 2</li>
-                </ul>
-                
-                <h2>Step 1: Getting Started</h2>
-                <p>Detailed instructions...</p>
-                
-                <pre><code>// Code example
-npm install package
-</code></pre>
-                
-                <h2>Conclusion</h2>
-                <p>Summary of what was learned...</p>
-            </div>
-        </article>
-    </div>
-</body>
-</html>
-```
-
-### Personal Blog Post Template
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post Title - TechVentures</title>
-    <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <a href="../index.html" class="logo">← Back to Home</a>
-        </header>
-        
-        <article class="post">
-            <h1>Post Title</h1>
-            <div class="meta">
-                <span class="date">January 1, 2024</span>
-                <span class="category">Personal</span>
-            </div>
-            
-            <div class="content">
-                <p>Your personal story or thoughts...</p>
-                
-                <h2>Section Heading</h2>
-                <p>More content...</p>
-            </div>
-        </article>
-    </div>
-</body>
-</html>
-```
-
----
+- **tutorial**: Blue (`text-blue-600`)
+- **personal**: Purple (`text-purple-600`)
+- **review**: Green (`text-green-600`)
 
 ## 🎨 Customization
 
-### Change Colors
+### Site Configuration
 
-Open `styles.css` and modify the color variables:
+Edit `astro.config.mjs`:
 
-```css
-:root {
-    --primary-color: #3498db;
-    --secondary-color: #2c3e50;
-    --accent-color: #e74c3c;
-    /* Add your custom colors */
-}
+```js
+export default defineConfig({
+  site: 'https://your-site.com',
+  base: '/your-repo-name',
+  // ... other config
+});
 ```
 
-### Add New Pages
+### Styling
 
-1. Create new HTML file (e.g., `contact.html`)
-2. Link it in the navigation in `index.html`
-3. Apply the same styling with `<link rel="stylesheet" href="styles.css">`
+The blog uses Tailwind CSS. To customize:
 
----
+1. Edit classes in `.astro` files
+2. Extend theme in `tailwind.config.mjs`
+3. Add custom CSS in component `<style>` blocks
+
+### Dark Mode
+
+Dark mode is built-in and automatic. Users can toggle manually via the theme button in the navbar.
+
+## 📦 Tech Stack
+
+- **Framework**: [Astro](https://astro.build)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com)
+- **Content**: Markdown with MDX support
+- **Code Highlighting**: Shiki with GitHub Dark theme
 
 ## 🚀 Deployment
 
-### Deploy to GCP Compute Engine
-
-1. **Upload files to server:**
-```bash
-gcloud compute scp --recurse tech-blog/* your-instance:~/tech-blog/
-```
-
-2. **SSH into server:**
-```bash
-gcloud compute ssh your-instance
-```
-
-3. **Start server:**
-```bash
-cd ~/tech-blog
-nohup python3 server.py > server.log 2>&1 &
-```
-
-4. **Enable firewall rule:**
-```bash
-gcloud compute firewall-rules create techventures-blog \
-  --allow=tcp:8080 \
-  --source-ranges=0.0.0.0/0 \
-  --description="Allow TechVentures blog on port 8080"
-```
-
-5. **Access your blog:**
-```
-http://YOUR_INSTANCE_PUBLIC_IP:8080
-```
-
-### Auto-Restart with systemd
-
-Create a systemd service file:
+### GitHub Pages
 
 ```bash
-sudo nano /etc/systemd/system/tech-blog.service
+npm run build
+
+# Push to GitHub
+git add .
+git commit -m "Deploy to GitHub Pages"
+git push
 ```
 
-Add this content:
-```ini
-[Unit]
-Description=TechVentures Blog Server
-After=network.target
+Enable GitHub Pages in repo settings:
+- Source: Deploy from a branch
+- Branch: `gh-pages` or use GitHub Actions
 
-[Service]
-Type=simple
-User=your-username
-WorkingDirectory=/home/your-username/tech-blog
-ExecStart=/usr/bin/python3 /home/your-username/tech-blog/server.py
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Enable and start the service:
-```bash
-sudo systemctl enable tech-blog
-sudo systemctl start tech-blog
-sudo systemctl status tech-blog
-```
-
----
-
-## 📊 Server Options
-
-The `server.py` file accepts command-line arguments:
+### Vercel
 
 ```bash
-# Default (port 8080)
-python3 server.py
-
-# Custom port
-python3 server.py --port 8000
-
-# Custom host (default is 0.0.0.0)
-python3 server.py --host 127.0.0.1 --port 8000
-
-# Both host and port
-python3 server.py --host 0.0.0.0 --port 3000
+npm i -g vercel
+vercel
 ```
 
----
+Or connect your GitHub repo to Vercel.
 
-## 🔧 Troubleshooting
+### Netlify
 
-### Port Already in Use
-```bash
-# Find process using the port
-sudo lsof -i :8080
+Connect your GitHub repo to Netlify and configure:
 
-# Kill the process
-sudo kill -9 <PID>
-```
+- **Build command**: `npm run build`
+- **Publish directory**: `dist`
 
-### Server Not Starting
-```bash
-# Check for errors
-python3 server.py
+### Other Static Hosts
 
-# Check logs if using systemd
-sudo journalctl -u tech-blog -f
-```
+Any static host works:
+- Cloudflare Pages
+- AWS S3 + CloudFront
+- DigitalOcean App Platform
+- Surge.sh
+- etc.
 
-### Files Not Loading
-- Make sure all files are in the correct directory
-- Check file permissions: `chmod 644 *.html *.css *.js`
-- Verify paths in HTML files (use relative paths)
+## 📝 Available Scripts
 
----
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server on port 4321 |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run astro` | Run Astro CLI commands |
+
+## 🔧 Configuration Files
+
+- `astro.config.mjs` - Astro framework configuration
+- `tailwind.config.mjs` - Tailwind CSS configuration
+- `src/content/config.ts` - Content collections schema
+- `package.json` - Dependencies and scripts
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
+MIT License - feel free to use this for your own blog!
 
 ## 🤝 Contributing
 
-This is a personal blog, but feel free to fork and customize for your own use!
-
----
-
-## 👤 Author
-
-**Ariz** - Software Engineer
-- GitHub: [@arizmuajianisan](https://github.com/arizmuajianisan)
-
----
+Feel free to open issues or submit pull requests!
 
 ## 📧 Contact
 
-Feel free to reach out for questions or suggestions!
+- GitHub: [@arizmuajianisan](https://github.com/arizmuajianisan)
+
+## 🙏 Credits
+
+- Built with [Astro](https://astro.build)
+- Styled with [Tailwind CSS](https://tailwindcss.com)
+- Icons from [Heroicons](https://heroicons.com)
 
 ---
 
-## 🙏 Acknowledgments
-
-- Built with pure Python and vanilla JavaScript
-- No frameworks, no bloat - just clean code
-- Inspired by minimalist web design
-
----
-
-**Happy blogging! 🚀📝**
+**Happy Blogging! ✨**

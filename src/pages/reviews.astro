@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const reviewPosts = allPosts
+  .filter(post => post.data.category === 'review')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Reviews - TechVentures">
+  <div class="min-h-screen">
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold mb-4 text-center">Reviews</h1>
+        <p class="text-gray-600 dark:text-gray-400 text-center mb-12">Honest technology product reviews</p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reviewPosts.map((post) => (
+            <a href={`/posts/${post.slug}`} class="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden group">
+              <div class={`h-48 bg-gradient-to-r ${post.data.image || 'from-green-400 to-teal-500'}`}></div>
+              <div class="p-6">
+                <span class="text-sm text-green-600 dark:text-green-400 font-semibold uppercase tracking-wide">
+                  {post.data.category}
+                </span>
+                <h2 class="text-xl font-bold mt-2 mb-3 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                  {post.data.title}
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                  {post.data.description}
+                </p>
+                {post.data.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    {post.data.tags.map(tag => (
+                      <span class="text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 px-2 py-1 rounded">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {reviewPosts.length === 0 && (
+          <div class="text-center py-12">
+            <p class="text-gray-600 dark:text-gray-400">No reviews yet. Check back soon!</p>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+</Layout>

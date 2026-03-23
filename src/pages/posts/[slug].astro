@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<Layout title={`${post.data.title} - TechVentures`}>
+  <article class="min-h-screen">
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <span class="inline-block bg-white/20 px-3 py-1 rounded-full text-sm mb-4">
+          {post.data.category.toUpperCase()}
+        </span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{post.data.title}</h1>
+        <p class="text-xl opacity-90">{post.data.description}</p>
+        <div class="flex items-center gap-6 mt-6 text-sm opacity-80">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </div>
+        </div>
+        {post.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mt-4">
+            {post.data.tags.map(tag => (
+              <span class="bg-white/20 px-3 py-1 rounded-full text-sm">#{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-12">
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 md:p-12 prose prose-lg dark:prose-invert max-w-none">
+        <Content />
+      </div>
+
+      <div class="mt-12 flex justify-between">
+        <a href="/" class="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Back to Home
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .prose {
+    --tw-prose-body: theme('colors.gray.700');
+    --tw-prose-headings: theme('colors.gray.900');
+    --tw-prose-lead: theme('colors.gray.600');
+    --tw-prose-links: theme('colors.blue.600');
+    --tw-prose-bold: theme('colors.gray.900');
+    --tw-prose-counters: theme('colors.gray.500');
+    --tw-prose-bullets: theme('colors.gray.300');
+    --tw-prose-hr: theme('colors.gray.200');
+    --tw-prose-quotes: theme('colors.gray.900');
+    --tw-prose-quote-borders: theme('colors.gray.200');
+    --tw-prose-captions: theme('colors.gray.500');
+    --tw-prose-code: theme('colors.gray.900');
+    --tw-prose-pre-code: theme('colors.gray.200');
+    --tw-prose-pre-bg: theme('colors.gray.800');
+    --tw-prose-th-borders: theme('colors.gray.200');
+    --tw-prose-td-borders: theme('colors.gray.200');
+  }
+
+  .dark .prose {
+    --tw-prose-body: theme('colors.gray.300');
+    --tw-prose-headings: theme('colors.gray.100');
+    --tw-prose-lead: theme('colors.gray.400');
+    --tw-prose-links: theme('colors.blue.400');
+    --tw-prose-bold: theme('colors.gray.100');
+    --tw-prose-counters: theme('colors.gray.400');
+    --tw-prose-bullets: theme('colors.gray.600');
+    --tw-prose-hr: theme('colors.gray.700');
+    --tw-prose-quotes: theme('colors.gray.100');
+    --tw-prose-quote-borders: theme('colors.gray.700');
+    --tw-prose-captions: theme('colors.gray.400');
+    --tw-prose-code: theme('colors.gray.100');
+    --tw-prose-pre-code: theme('colors.gray.300');
+    --tw-prose-pre-bg: theme('colors.gray.900');
+    --tw-prose-th-borders: theme('colors.gray.700');
+    --tw-prose-td-borders: theme('colors.gray.700');
+  }
+
+  .prose h1 {
+    font-size: 2.25em;
+    margin-top: 0;
+    margin-bottom: 0.8888889em;
+    line-height: 1.1111111;
+  }
+
+  .prose h2 {
+    font-size: 1.5em;
+    margin-top: 2em;
+    margin-bottom: 1em;
+    line-height: 1.3333333;
+  }
+
+  .prose h3 {
+    font-size: 1.25em;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+    line-height: 1.6;
+  }
+
+  .prose p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+  }
+
+  .prose ul, .prose ol {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    padding-left: 1.625em;
+  }
+
+  .prose li {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+
+  .prose a {
+    color: theme('colors.blue.600');
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  .prose strong {
+    font-weight: 700;
+  }
+
+  .prose code {
+    color: theme('colors.gray.900');
+    font-weight: 600;
+    font-size: 0.875em;
+  }
+
+  .prose pre {
+    background-color: theme('colors.gray.800');
+    color: theme('colors.gray.100');
+    font-size: 0.875em;
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .prose pre code {
+    background-color: transparent;
+    color: inherit;
+    font-weight: 400;
+  }
+
+  .prose blockquote {
+    border-left: 4px solid theme('colors.gray.200');
+    padding-left: 1rem;
+    font-style: italic;
+    color: theme('colors.gray.600');
+  }
+
+  .dark .prose blockquote {
+    border-left-color: theme('colors.gray.700');
+    color: theme('colors.gray.400');
+  }
+
+  .prose img {
+    border-radius: 0.5rem;
+    box-shadow: theme('boxShadow.md');
+  }
+
+  .prose hr {
+    border: 0;
+    height: 1px;
+    background: theme('colors.gray.200');
+    margin: 3em 0;
+  }
+
+  .dark .prose hr {
+    background: theme('colors.gray.700');
+  }
+</style>

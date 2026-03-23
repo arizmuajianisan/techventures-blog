@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="TechVentures Blog">
+  <div class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="text-5xl font-bold mb-4">Welcome to TechVentures</h1>
+        <p class="text-xl mb-8 opacity-90">Exploring Astrophotography, Programming, and Technology</p>
+        <div class="flex justify-center gap-4">
+          <a href="/tutorials" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Browse Tutorials</a>
+          <a href="/about" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Posts Section -->
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-8 text-center">Featured Posts</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Post Card 1 -->
+          <a href="/posts/building-trading-bot" class="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+            <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500"></div>
+            <div class="p-6">
+              <span class="text-sm text-blue-600 dark:text-blue-400 font-semibold">TUTORIAL</span>
+              <h3 class="text-xl font-bold mt-2 mb-3">Building a Crypto Trading Bot with Python & CCXT</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Learn how to build an automated cryptocurrency trading bot from scratch using Python, CCXT, and TradingView signals.</p>
+              <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Jan 2026</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Post Card 2 -->
+          <a href="/posts/astrophotography-guide" class="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+            <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+            <div class="p-6">
+              <span class="text-sm text-purple-600 dark:text-purple-400 font-semibold">TUTORIAL</span>
+              <h3 class="text-xl font-bold mt-2 mb-3">Astrophotography Guide: Capturing the Cosmos</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">A comprehensive guide to astrophotography covering equipment, techniques, and post-processing.</p>
+              <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Jan 2026</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Post Card 3 -->
+          <a href="/personal" class="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+            <div class="h-48 bg-gradient-to-r from-orange-400 to-red-500"></div>
+            <div class="p-6">
+              <span class="text-sm text-orange-600 dark:text-orange-400 font-semibold">PERSONAL</span>
+              <h3 class="text-xl font-bold mt-2 mb-3">More Personal Posts</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Read about personal experiences, thoughts, and journey through technology.</p>
+              <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Ongoing</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-8 text-center">Browse by Category</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="/tutorials" class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+            <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Tutorials</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Step-by-step guides and how-tos</p>
+          </a>
+
+          <a href="/personal" class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+            <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Personal</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Thoughts and experiences</p>
+          </a>
+
+          <a href="/reviews" class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+            <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Reviews</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Tech product reviews</p>
+          </a>
+
+          <a href="/about" class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+            <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">About</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Learn more about me</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
